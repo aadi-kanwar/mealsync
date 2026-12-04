@@ -14,6 +14,7 @@ import {
   servicesOn,
   type Ineligibility,
 } from "./lib/meals";
+import { recordSave } from "./lib/streaks";
 import { addDays } from "./lib/time";
 import { vSelection } from "./lib/validators";
 
@@ -308,6 +309,8 @@ export const saveChoices = residentMutation({
       });
       changed += 1;
     }
+    // Every successful Save counts towards the streak, even with nothing changed.
+    await recordSave(ctx, property, resident, now);
     return { savedAt: now, changed };
   },
 });

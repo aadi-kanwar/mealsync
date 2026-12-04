@@ -7,6 +7,7 @@ import { AnswerProgress, answeredCount, DayEditor, SaveBar, useMealDrafts } from
 import { isOpen, type MyDays } from "@/components/app/meal-shared";
 import { Eyebrow } from "@/components/app/brand";
 import { ResidentPage, type ResidentContext } from "@/components/app/resident-page";
+import { StreakCard } from "@/components/app/streak";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 import { LoadingState } from "@/components/ui/skeleton";
@@ -38,6 +39,7 @@ function Tomorrow(ctx: ResidentContext) {
           <span className="font-serif text-3xl tracking-tight">{formatDay(shown, "EEEE d MMMM")}</span>
         </h1>
       </header>
+      <StreakCard />
       {data === undefined ? (
         <LoadingState rows={4} label="Loading meals" />
       ) : (
