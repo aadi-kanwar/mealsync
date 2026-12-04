@@ -35,6 +35,11 @@ export function useMealDrafts(days: Day[], now: number) {
     return isOpen(day, meal, now) && draft !== undefined && draft !== meal.selection;
   };
   const unsaved = days.flatMap((day) => day.meals.filter((meal) => isUnsaved(day, meal)));
+  // Open meals that already have a saved answer. Saving them again changes
+  // nothing, but still counts as today's Save for the streak.
+  const resavable = days.flatMap((day) =>
+    day.meals.filter((meal) => isOpen(day, meal, now) && meal.selection !== null),
+  );
   const openCount = days.reduce((n, day) => n + day.meals.filter((meal) => isOpen(day, meal, now)).length, 0);
   const lastSaved = Math.max(0, ...days.flatMap((d) => d.meals.map((m) => m.updatedAt ?? 0)));
 
@@ -50,7 +55,11 @@ export function useMealDrafts(days: Day[], now: number) {
   }
 
   async function save() {
-    const choices = unsaved.map((meal) => ({ mealServiceId: meal.serviceId, selection: drafts[meal.serviceId]! }));
+    const choices =
+      unsaved.length > 0
+        ? unsaved.map((meal) => ({ mealServiceId: meal.serviceId, selection: drafts[meal.serviceId]! }))
+        : resavable.slice(0, 1).map((meal) => ({ mealServiceId: meal.serviceId, selection: meal.selection! }));
+    if (choices.length === 0) return;
     setSaving(true);
     setError(null);
     try {
@@ -71,7 +80,7 @@ export function useMealDrafts(days: Day[], now: number) {
     }
   }
 
-  return { valueOf, isUnsaved, unsaved, openCount, lastSaved, savedAt, saving, error, choose, chooseAll, save };
+  return { valueOf, isUnsaved, unsaved, resavable, openCount, lastSaved, savedAt, saving, error, choose, chooseAll, save };
 }
 
 export type MealDrafts = ReturnType<typeof useMealDrafts>;
@@ -209,7 +218,12 @@ export function SaveBar({ drafts, today, timezone }: { drafts: MealDrafts; today
         >
           {status}
         </p>
-        <Button onClick={drafts.save} loading={drafts.saving} disabled={n === 0} className="min-w-28">
+        <Button
+          onClick={drafts.save}
+          loading={drafts.saving}
+          disabled={n === 0 && drafts.resavable.length === 0}
+          className="min-w-28"
+        >
           Save
         </Button>
       </div>

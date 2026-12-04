@@ -36,6 +36,7 @@ import type * as lib_reminders from "../lib/reminders.js";
 import type * as lib_sessions from "../lib/sessions.js";
 import type * as lib_ssoTicket from "../lib/ssoTicket.js";
 import type * as lib_staffRoles from "../lib/staffRoles.js";
+import type * as lib_streaks from "../lib/streaks.js";
 import type * as lib_time from "../lib/time.js";
 import type * as lib_validators from "../lib/validators.js";
 import type * as meals from "../meals.js";
@@ -50,6 +51,7 @@ import type * as setup from "../setup.js";
 import type * as sso from "../sso.js";
 import type * as ssoNode from "../ssoNode.js";
 import type * as staff from "../staff.js";
+import type * as streaks from "../streaks.js";
 import type * as users from "../users.js";
 
 /**
@@ -84,6 +86,7 @@ declare const fullApi: ApiFromModules<{
   "lib/sessions": typeof lib_sessions;
   "lib/ssoTicket": typeof lib_ssoTicket;
   "lib/staffRoles": typeof lib_staffRoles;
+  "lib/streaks": typeof lib_streaks;
   "lib/time": typeof lib_time;
   "lib/validators": typeof lib_validators;
   meals: typeof meals;
@@ -98,6 +101,7 @@ declare const fullApi: ApiFromModules<{
   sso: typeof sso;
   ssoNode: typeof ssoNode;
   staff: typeof staff;
+  streaks: typeof streaks;
   users: typeof users;
 }>;
 export declare const api: FilterApi<

@@ -261,6 +261,21 @@ export default defineSchema({
     .index("by_resident", ["residentId"])
     .index("by_property_status", ["propertyId", "status"]),
 
+  // Save streaks: one row per resident. A day counts when the resident taps
+  // Save at least once (even with nothing changed) on that PG-local calendar
+  // day. Any day without a save, leave days included, ends the streak.
+  saveStreaks: defineTable({
+    organizationId: v.id("organizations"),
+    propertyId: v.id("properties"),
+    residentId: v.id("residents"), // unique
+    current: v.number(), // days in a row, ending on lastSaveDate
+    best: v.number(),
+    lastSaveDate: v.string(), // property-local YYYY-MM-DD
+    updatedAt: v.number(),
+  })
+    .index("by_resident", ["residentId"])
+    .index("by_property", ["propertyId"]),
+
   // A phone or browser that agreed to receive reminders (Web Push). One row
   // per device; removed when the push service says it's gone.
   pushSubscriptions: defineTable({
